@@ -1,20 +1,20 @@
 {
   "schema": 1,
   "product": "Luma",
-  "tag": "v0.3.39-beta.3",
-  "version": "0.3.39-beta.3",
+  "tag": "v0.3.39-beta.4",
+  "version": "0.3.39-beta.4",
   "prerelease": true,
   "assets": [
     {
-      "name": "firmware_v0.3.39-beta.3.bin",
-      "size": 1556704,
-      "sha256": "a422afd8a16c60fafd253f7248932dbebfa680d37139c6bb0f27fe6f89394315"
+      "name": "firmware_v0.3.39-beta.4.bin",
+      "size": 1557600,
+      "sha256": "ce20e638c699883e0ccd9b5d7d7c96f4772bf603844dbd995934b06acd222b22"
     },
     {
-      "name": "littlefs_v0.3.39-beta.3.bin",
+      "name": "littlefs_v0.3.39-beta.4.bin",
       "size": 786432,
-      "sha256": "dbaa656bd7394dacc9d2dfed48213370b30527ebc94e0950ca5339207a36486c"
+      "sha256": "ffbf3c7c7ca7d5a2eab8baf2d4a620cb0f1f0f13652385b6148ed3e18c2e3133"
     }
   ],
-  "notes": "Reminder dismissals now stick: dismissing from a satellite tap or the app no longer comes back a few seconds later. Manually turning a satellite's light on is no longer switched off by the next sync."
+  "notes": "Beta build with one fix on top of beta.3: reminders aimed at a single satellite or room now stay lit.\n\n- **Satellite-only reminders no longer light and then go dark.** The Main decides twice whether a satellite shows a reminder: once for the instant push, and again for the poll the satellite reconciles against every 5 seconds. The push matched on the room the Main had on record, the poll on the room the satellite reported about itself. When those disagreed (a room assignment the satellite never received, a re-flashed satellite, a stale saved value) the push lit the satellite and the next poll cleared it. Both paths now share one rule (`include/device_target.h`), evaluated against the Main's own record. Host-tested.\n- **The Main's room assignment is authoritative.** When a satellite reports a different room than the one assigned, the Main hands back the correct value on the poll and the satellite saves it. A Main with no assignment still defers to the satellite, so rooms survive the Mai..."
 }
